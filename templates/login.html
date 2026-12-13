@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block customcss %}
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+
+{% endblock customcss %}
+{% block content %}
+<main class="form-signin w-100 m-auto">
+  <form class="form-signin" method="POST" action=''> {% csrf_token %}
+    <img class="mb-4" src="https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo.svg" alt="" width="72" />
+    <h1 class="h3 mb-3 fw-normal">Please login</h1>
+    {% if error %}
+    {{ error }}
+    {% endif %}
+    <div class="form-floating">
+      <input type="text" class="form-control" id="inputUserName" name="username" placeholder="username" />
+      <label for="inputUserName">username</label>
+    </div>
+    <div class="form-floating">
+      <input type="password" id="inputPassword" class="form-control" name="password" placeholder="password" required>
+      <label for="floatingPassword">Password</label>
+    </div>
+    <button class="btn btn-primary w-100 py-2" type="submit">login</button>
+    <p class="mt-5 mb-3 text-body-secondary">&copy; 2017–2026</p>
+  </form>
+</main>
+{% endblock content %}
