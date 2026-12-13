@@ -148,7 +148,7 @@ MAILERS = {
 
 MEDIA_ROOT = BASE_DIR / 'media'
 
-MEDIA_URL = 'medi/'
+MEDIA_URL = '/media/'
 
 LOGIN_URL = 'login'
 
